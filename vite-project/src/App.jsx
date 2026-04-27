@@ -10,18 +10,31 @@ function App() {
     }
 
     /*
-
 	useEffect / Efeito Colateral
 		- Ele vai ser chamado quando ...
 
 			1) Qualquer estado for alterado
 			2) Quando UM estado determinado for alterado
 			3) Quando a tela carregar
-
 */
+
     useEffect(() => {
         console.log(`Olá, mudou alguma coisa`);
     });
+
+    useEffect(() => {
+        alert('Olá, seja bem-vindo(a) ao Site');
+    }, []);
+
+    useEffect(() => {
+        console.log('Oi mudou algo nos likes');
+    }, [likes]);
+
+    useEffect(() => {
+        if (likes > 9) {
+            alert(`Parabéns, você recebeu ${likes} likes`);
+        }
+    }, [likes]);
 
     return (
         <div>
